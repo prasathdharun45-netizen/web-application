@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Login</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #0f2027, #203a43);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+
+        .box {
+            background: #111;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            width: 300px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px;
+            width: 100%;
+            background: #00c6ff;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>🎓 Student Login</h2>
+
+    <input type="text" id="username" placeholder="Enter Your Name">
+    <input type="password" id="password" placeholder="Password (same as name)">
+
+    <button onclick="login()">Login</button>
+</div>
+
+<script>
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    // 🔐 condition: password = username
+    if(user !== "" && user === pass) {
+
+        let student = {
+            name: user,
+            course: "Computer Science",
+            role: "Student"
+        };
+
+        localStorage.setItem("student", JSON.stringify(student));
+        window.location.href = "dashboard.html";
+
+    } else {
+        alert("Username and Password must be same ❌");
+    }
+}
+</script>
+
+</body>
+</html>
