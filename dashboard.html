@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f2027;
+            color: white;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        button {
+            padding: 10px;
+            background: red;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🎉 Welcome</h1>
+
+<div id="data"></div>
+
+<br>
+<button onclick="logout()">Logout</button>
+
+<script>
+let student = JSON.parse(localStorage.getItem("student"));
+
+if(student) {
+    document.getElementById("data").innerHTML = `
+        <p><b>Name:</b> ${student.name}</p>
+        <p><b>Course:</b> ${student.course}</p>
+        <p><b>Role:</b> ${student.role}</p>
+    `;
+} else {
+    window.location.href = "index.html";
+}
+
+function logout() {
+    localStorage.removeItem("student");
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
